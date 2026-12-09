@@ -32,7 +32,11 @@ resource "google_sql_database_instance" "mysql" {
     disk_type         = "PD_SSD"
     availability_type = "ZONAL"
     activation_policy = "ALWAYS"
-
+	
+	user_labels = {
+      deployment-name = "my-deployment"
+    }
+	
     backup_configuration {
       enabled = false
     }
